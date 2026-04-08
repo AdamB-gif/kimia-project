@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Kimia Zarei — Clinical Psychologist & Neuroscience Researcher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E2C46A;
+      --gold-pale: #F5EDD6;
+      --navy-deep: #1B3456;
+      --navy-mid: #3D7A8A;
+      --navy-muted: #6A9BAA;
+      --cream: #F4F0E6;
+      --cream-dark: #EAE4D4;
+      --text-dark: #0F1E2E;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Gold grain texture overlay */
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .grain > * { position: relative; z-index: 2; }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250,246,237,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+      transition: box-shadow 0.3s ease;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 4px 24px rgba(27,52,86,0.08);
+    }
+
+    .nav-link {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.825rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy-mid);
+      transition: color 0.2s ease;
+      padding: 4px 0;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover { color: var(--navy-deep); }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Hero */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 10%, rgba(201,168,76,0.22) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 80% 50%, rgba(61,122,138,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 70% at 20% 80%, rgba(201,168,76,0.10) 0%, transparent 60%),
+        var(--cream);
+    }
+
+    .script-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--navy-deep);
+    }
+
+    /* Gold divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .divider-diamond {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy-deep);
+      color: var(--gold-light);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+      box-shadow: 0 4px 16px rgba(27,52,86,0.22), 0 1px 4px rgba(27,52,86,0.12);
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(27,52,86,0.28), 0 2px 8px rgba(27,52,86,0.14);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(27,52,86,0.18);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--navy-deep);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 13px 32px;
+      border: 1px solid var(--navy-deep);
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--navy-deep);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline:active { transform: translateY(0); }
+    .btn-outline:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* Service cards */
+    .service-card {
+      background: white;
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+      box-shadow:
+        0 2px 8px rgba(27,52,86,0.06),
+        0 0 0 0 rgba(201,168,76,0);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 16px 40px rgba(27,52,86,0.12),
+        0 4px 12px rgba(201,168,76,0.12);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    /* Stat blocks */
+    .stat-block {
+      text-align: center;
+      padding: 32px 24px;
+      border: 1px solid rgba(201,168,76,0.3);
+      background: rgba(250,246,237,0.6);
+    }
+
+    /* Timeline */
+    .timeline-item {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 4px; top: 22px;
+      width: 1px;
+      height: calc(100% + 24px);
+      background: linear-gradient(to bottom, var(--gold-light), transparent);
+    }
+
+    .timeline-item:last-child::after { display: none; }
+
+    /* Publication cards */
+    .pub-card {
+      border-left: 2px solid var(--gold);
+      padding: 20px 24px;
+      background: white;
+      transition: border-left-color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .pub-card:hover {
+      border-left-color: var(--navy-deep);
+      box-shadow: 0 4px 20px rgba(27,52,86,0.08);
+    }
+
+    /* Testimonial */
+    .testimonial-card {
+      background: white;
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 36px 32px;
+      position: relative;
+      box-shadow: 0 2px 16px rgba(27,52,86,0.06);
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px;
+      font-style: italic;
+      color: rgba(201,168,76,0.15);
+      position: absolute;
+      top: -20px; left: 16px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* Footer */
+    .footer-bg {
+      background: var(--navy-deep);
+    }
+
+    /* Scroll fade-in */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hamburger */
+    .mobile-menu {
+      display: none;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    @media (max-width: 768px) {
+      .desktop-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 no-underline">
+        <img src="Gemini_Generated_Image_qvb68dqvb68dqvb6.png" alt="Dr. Kimia Zarei Logo" class="h-10 w-auto" style="" />
+      </a>
+      <div class="desktop-nav flex items-center gap-8">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#research" class="nav-link">Research</a>
+        <a href="#credentials" class="nav-link">CV</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="btn-primary" style="padding:10px 22px;font-size:0.75rem;">Book a Session</a>
+      </div>
+      <!-- Mobile toggle -->
+      <button id="menuToggle" class="md:hidden flex flex-col gap-1.5 p-2 cursor-pointer" style="display:none; flex-direction:column; gap:6px;" aria-label="Open menu">
+        <span style="display:block;width:24px;height:2px;background:var(--navy-deep);transition:transform 0.3s ease;"></span>
+        <span style="display:block;width:24px;height:2px;background:var(--navy-deep);transition:opacity 0.3s ease;"></span>
+        <span style="display:block;width:24px;height:2px;background:var(--navy-deep);transition:transform 0.3s ease;"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero-bg grain relative min-h-screen flex items-center pt-16">
+    <div class="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-16 items-center">
+      <!-- Text -->
+      <div class="fade-up">
+        <p style="font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:20px;">Clinical Psychologist · Sleep Researcher · Life Coach</p>
+        <h1 class="script-name" style="font-size:clamp(3rem,6vw,5rem);margin-bottom:16px;">
+          Dr. Kimia<br/>Zarei
+        </h1>
+        <div class="divider" style="margin-bottom:28px;">
+          <div class="divider-line"></div>
+          <div class="divider-diamond"></div>
+          <div class="divider-line"></div>
+        </div>
+        <p style="font-size:1.05rem;line-height:1.75;color:#2A4A6A;max-width:480px;margin-bottom:36px;">
+          Bridging the science of the mind with the art of healing — Dr. Zarei offers evidence-based counseling, transformative life coaching, and pioneering neuroscience research to help you thrive.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#services" class="btn-primary">Explore Services</a>
+          <a href="#research" class="btn-outline">View Research</a>
+        </div>
+      </div>
+      <!-- Logo / Image -->
+      <div class="fade-up flex justify-center" style="transition-delay:0.15s;">
+        <div style="position:relative; display:inline-flex; align-items:center; justify-content:center; width:clamp(300px,42vw,460px); height:clamp(300px,42vw,460px);">
+
+          <style>
+            /* Outer slow ring */
+            @keyframes spinRing1 { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+            /* Inner faster ring - opposite */
+            @keyframes spinRing2 { from { transform:rotate(0deg); } to { transform:rotate(-360deg); } }
+            /* Orbiting dot */
+            @keyframes orbitDot { from { transform:rotate(0deg) translateX(var(--r)) rotate(0deg); } to { transform:rotate(360deg) translateX(var(--r)) rotate(-360deg); } }
+            /* Pulse glow */
+            @keyframes pulseGlow { 0%,100% { opacity:0.5; transform:scale(1); } 50% { opacity:0.9; transform:scale(1.06); } }
+            /* Sparkle twinkle */
+            @keyframes twinkle { 0%,100% { opacity:0; transform:scale(0.4) rotate(0deg); } 50% { opacity:1; transform:scale(1) rotate(180deg); } }
+
+            .logo-ring1 { animation: spinRing1 18s linear infinite; }
+            .logo-ring2 { animation: spinRing2 10s linear infinite; }
+            .logo-glow  { animation: pulseGlow 3s ease-in-out infinite; }
+          </style>
+
+          <!-- Soft glow background -->
+          <div class="logo-glow" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at center, rgba(201,168,76,0.22) 0%, rgba(27,52,86,0.10) 50%, transparent 75%);"></div>
+
+          <!-- Outer dashed ring (slow clockwise) -->
+          <div class="logo-ring1" style="position:absolute;inset:0;border-radius:50%;">
+            <svg width="100%" height="100%" viewBox="0 0 460 460" fill="none" style="position:absolute;inset:0;">
+              <circle cx="230" cy="230" r="218" stroke="var(--gold)" stroke-width="1" stroke-dasharray="6 14" stroke-linecap="round" opacity="0.55"/>
+            </svg>
+            <!-- Orbiting diamond on outer ring -->
+            <div style="position:absolute;top:50%;left:50%;--r:218px;width:10px;height:10px;margin:-5px;background:var(--gold);transform:rotate(0deg) translateX(218px) rotate(0deg);transform-origin:0 0;" class="orbit-diamond"></div>
+          </div>
+
+          <!-- Inner ring (faster, counter-clockwise) -->
+          <div class="logo-ring2" style="position:absolute;inset:30px;border-radius:50%;">
+            <svg width="100%" height="100%" viewBox="0 0 400 400" fill="none" style="position:absolute;inset:0;">
+              <circle cx="200" cy="200" r="190" stroke="var(--navy-mid)" stroke-width="1" stroke-dasharray="3 18" stroke-linecap="round" opacity="0.40"/>
+            </svg>
+          </div>
+
+          <!-- Orbiting dots (3 gold, spaced 120° apart) -->
+          <div style="position:absolute;inset:0;border-radius:50%;animation:spinRing1 8s linear infinite;">
+            <div style="position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(201,168,76,0.8);transform:translateX(198px) translateY(-5px);"></div>
+          </div>
+          <div style="position:absolute;inset:0;border-radius:50%;animation:spinRing1 8s linear infinite; animation-delay:-2.67s;">
+            <div style="position:absolute;top:50%;left:50%;width:8px;height:8px;border-radius:50%;background:var(--gold-light);box-shadow:0 0 6px rgba(226,196,106,0.7);transform:translateX(198px) translateY(-4px);"></div>
+          </div>
+          <div style="position:absolute;inset:0;border-radius:50%;animation:spinRing1 8s linear infinite; animation-delay:-5.33s;">
+            <div style="position:absolute;top:50%;left:50%;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 5px rgba(201,168,76,0.6);transform:translateX(198px) translateY(-3px);"></div>
+          </div>
+
+          <!-- 4 corner sparkles -->
+          <div style="position:absolute;top:14%;left:10%;animation:twinkle 2.8s ease-in-out infinite;">
+            <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0L8.5 5.5L14 7L8.5 8.5L7 14L5.5 8.5L0 7L5.5 5.5Z" fill="var(--gold)" opacity="0.8"/></svg>
+          </div>
+          <div style="position:absolute;top:10%;right:14%;animation:twinkle 2.8s ease-in-out infinite;animation-delay:-1.4s;">
+            <svg width="10" height="10" viewBox="0 0 14 14"><path d="M7 0L8.5 5.5L14 7L8.5 8.5L7 14L5.5 8.5L0 7L5.5 5.5Z" fill="var(--gold-light)" opacity="0.7"/></svg>
+          </div>
+          <div style="position:absolute;bottom:12%;right:10%;animation:twinkle 2.8s ease-in-out infinite;animation-delay:-0.7s;">
+            <svg width="12" height="12" viewBox="0 0 14 14"><path d="M7 0L8.5 5.5L14 7L8.5 8.5L7 14L5.5 8.5L0 7L5.5 5.5Z" fill="var(--gold)" opacity="0.75"/></svg>
+          </div>
+          <div style="position:absolute;bottom:16%;left:12%;animation:twinkle 2.8s ease-in-out infinite;animation-delay:-2.1s;">
+            <svg width="8" height="8" viewBox="0 0 14 14"><path d="M7 0L8.5 5.5L14 7L8.5 8.5L7 14L5.5 8.5L0 7L5.5 5.5Z" fill="var(--navy-mid)" opacity="0.7"/></svg>
+          </div>
+
+          <!-- Circular logo image -->
+          <div style="position:relative;width:88%;height:88%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px rgba(201,168,76,0.5), 0 8px 40px rgba(27,52,86,0.25), 0 2px 12px rgba(0,0,0,0.12);background:#EDE9DF;">
+            <img src="Gemini_Generated_Image_qvb68dqvb68dqvb6.png" alt="Dr. Kimia Zarei" style="width:100%;height:100%;object-fit:contain;object-position:center center;" />
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!-- Scroll cue -->
+    <div style="position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0.5;">
+      <span style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--navy-mid);">Scroll</span>
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect x="0.5" y="0.5" width="15" height="23" rx="7.5" stroke="#3D7A8A" stroke-opacity="0.4"/><rect x="7" y="5" width="2" height="6" rx="1" fill="#3D7A8A" opacity="0.6"><animate attributeName="y" values="5;11;5" dur="1.6s" repeatCount="indefinite"/></rect></svg>
+    </div>
+  </section>
+
+  <!-- PHOTO CAROUSEL -->
+  <section style="background:var(--navy-deep);overflow:hidden;position:relative;">
+    <style>
+      @keyframes scrollCW { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+      .photo-track { display:flex; gap:10px; animation:scrollCW 36s linear infinite; width:max-content; }
+      .photo-track:hover { animation-play-state:paused; }
+      .photo-slot { flex-shrink:0; width:272px; height:340px; overflow:hidden; position:relative; }
+      .photo-slot img { width:100%; height:100%; object-fit:cover; object-position:center center; transition:transform 0.5s ease; }
+      .photo-slot:hover img { transform:scale(1.06); }
+      .photo-slot::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(27,52,86,0.35) 0%, transparent 55%); pointer-events:none; }
+    </style>
+    <div style="padding:10px 0;">
+      <div class="photo-track">
+        <div class="photo-slot"><img src="3AD54FD5-20AC-42FD-9114-B7100BFC3F18.jpg" alt="Dr. Kimia Zarei" /></div>
+        <div class="photo-slot"><img src="IMG_1926.jpg" alt="Dr. Kimia Zarei" /></div>
+        <div class="photo-slot"><img src="IMG_1942.jpg" alt="Dr. Kimia Zarei" /></div>
+        <div class="photo-slot"><img src="IMG_4356.PNG" alt="Dr. Kimia Zarei" /></div>
+        <div class="photo-slot"><img src="IMG_5866.jpg" alt="Dr. Kimia Zarei" /></div>
+        <!-- duplicate for seamless loop -->
+        <div class="photo-slot"><img src="3AD54FD5-20AC-42FD-9114-B7100BFC3F18.jpg" alt="Dr. Kimia Zarei" /></div>
+        <div class="photo-slot"><img src="IMG_1926.jpg" alt="Dr. Kimia Zarei" /></div>
+        <div class="photo-slot"><img src="IMG_1942.jpg" alt="Dr. Kimia Zarei" /></div>
+        <div class="photo-slot"><img src="IMG_4356.PNG" alt="Dr. Kimia Zarei" /></div>
+        <div class="photo-slot"><img src="IMG_5866.jpg" alt="Dr. Kimia Zarei" /></div>
+      </div>
+    </div>
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);pointer-events:none;"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="padding:100px 24px;background:var(--cream);">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+      <!-- Image side -->
+      <div class="fade-up" style="position:relative;display:flex;justify-content:center;">
+        <div style="
+          position:relative;
+          overflow:hidden;
+          background: linear-gradient(135deg, var(--cream-dark), var(--gold-pale));
+          aspect-ratio: 4/5;
+          width: 100%;
+          max-width: 420px;
+          margin: 0 auto;
+        ">
+          <img src="0E73992E-9971-4DBA-BF25-F86A22C99DD8.JPG" alt="Dr. Kimia Zarei" style="width:100%;height:100%;object-fit:cover;object-position:center center;" />
+          <div style="
+            position:absolute;inset:0;
+            background:linear-gradient(to top, rgba(27,52,86,0.35) 0%, transparent 60%);
+          "></div>
+        </div>
+        <!-- Floating credential badge -->
+        <div style="
+          position:absolute;
+          bottom:-20px; right:-20px;
+          background:var(--navy-deep);
+          color:white;
+          padding:20px 24px;
+          box-shadow: 0 8px 32px rgba(27,52,86,0.25);
+          min-width:180px;
+        ">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--gold-light);line-height:1.3;">Ph.D. Clinical<br/>Psychology</div>
+          <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,237,214,0.6);margin-top:6px;">Bahcesehir University, Istanbul</div>
+        </div>
+      </div>
+      <!-- Text side -->
+      <div class="fade-up" style="transition-delay:0.15s;">
+        <p style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px;">About Dr. Zarei</p>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:600;color:var(--navy-deep);margin-bottom:20px;line-height:1.15;">Where Neuroscience<br/>Meets Human Connection</h2>
+        <div class="divider" style="margin-bottom:28px;max-width:280px;">
+          <div class="divider-line"></div>
+          <div class="divider-diamond"></div>
+          <div class="divider-line"></div>
+        </div>
+        <p style="line-height:1.8;color:#2A4A6A;margin-bottom:20px;font-size:0.97rem;">
+          Dr. Kimia Zarei is a licensed Clinical Psychologist and researcher trained at Bahcesehir University in Istanbul, Turkey. Her work bridges the science of the mind with the art of healing — offering individuals and couples an evidence-grounded path toward genuine wellbeing.
+        </p>
+        <p style="line-height:1.8;color:#2A4A6A;margin-bottom:32px;font-size:0.97rem;">
+          Specializing in sleep psychology, sex therapy, and couples counseling, Dr. Zarei translates her doctoral research on sleep architecture into practical clinical and life-coaching strategies that deliver measurable, lasting change.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <span style="display:inline-block;padding:8px 16px;border:1px solid rgba(201,168,76,0.4);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy-mid);">CBT / DBT</span>
+          <span style="display:inline-block;padding:8px 16px;border:1px solid rgba(201,168,76,0.4);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy-mid);">Trauma-Informed</span>
+          <span style="display:inline-block;padding:8px 16px;border:1px solid rgba(201,168,76,0.4);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy-mid);">Neuroscience-Based</span>
+          <span style="display:inline-block;padding:8px 16px;border:1px solid rgba(201,168,76,0.4);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy-mid);">Bilingual (EN/FA)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="padding:100px 24px;background:var(--cream-dark);">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-up" style="text-align:center;margin-bottom:64px;">
+        <p style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px;">How I Can Help</p>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:600;color:var(--navy-deep);margin-bottom:16px;line-height:1.2;">Services & Programs</h2>
+        <div class="divider" style="max-width:200px;margin:0 auto 20px;">
+          <div class="divider-line"></div>
+          <div class="divider-diamond"></div>
+          <div class="divider-line"></div>
+        </div>
+        <p style="max-width:560px;margin:0 auto;line-height:1.75;color:#1B3456;font-size:0.97rem;">Evidence-based interventions tailored to your unique neurobiology, history, and goals.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 fade-up" style="transition-delay:0.1s;">
+
+        <!-- Card 1: Individual Counseling -->
+        <div class="service-card">
+          <div style="width:48px;height:48px;background:rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--navy-deep)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3 style="font-size:1.4rem;font-weight:600;color:var(--navy-deep);margin-bottom:12px;">Individual Counseling</h3>
+          <p style="line-height:1.75;color:#1B3456;font-size:0.9rem;margin-bottom:24px;">One-on-one therapeutic sessions addressing anxiety, depression, grief, and personal growth. Rooted in CBT, DBT, and somatic approaches tailored to your needs.</p>
+          <ul style="list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:8px;">
+            <li style="font-size:0.85rem;color:var(--navy-mid);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> 50-minute sessions</li>
+            <li style="font-size:0.85rem;color:var(--navy-mid);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> In-person & online</li>
+            <li style="font-size:0.85rem;color:var(--navy-mid);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> Bilingual (EN / FA)</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;font-size:0.75rem;padding:12px 20px;">Book a Session</a>
+        </div>
+
+        <!-- Card 2: Life Coaching -->
+        <div class="service-card" style="border-color:rgba(27,52,86,0.2);background:var(--navy-deep);">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--gold),var(--gold-light));transform:scaleX(1);"></div>
+          <div style="width:48px;height:48px;background:rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3 style="font-size:1.4rem;font-weight:600;color:var(--gold-light);margin-bottom:12px;">Life Coaching</h3>
+          <p style="line-height:1.75;color:rgba(245,237,214,0.75);font-size:0.9rem;margin-bottom:24px;">Goal-oriented coaching grounded in neuroscience. Unlock clarity, build resilience, and design a life aligned with your deepest values and highest potential.</p>
+          <ul style="list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:8px;">
+            <li style="font-size:0.85rem;color:rgba(245,237,214,0.8);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> 3 & 6-month programs</li>
+            <li style="font-size:0.85rem;color:rgba(245,237,214,0.8);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> Weekly accountability</li>
+            <li style="font-size:0.85rem;color:rgba(245,237,214,0.8);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> Personalized roadmap</li>
+          </ul>
+          <a href="#contact" style="display:inline-flex;align-items:center;justify-content:center;width:100%;gap:8px;background:var(--gold);color:var(--navy-deep);font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;padding:12px 20px;text-decoration:none;transition:background 0.2s ease,transform 0.2s cubic-bezier(0.34,1.56,0.64,1);"
+            onmouseover="this.style.background='var(--gold-light)';this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='var(--gold)';this.style.transform='translateY(0)'">
+            Start Program
+          </a>
+        </div>
+
+        <!-- Card 3: Sex Therapy -->
+        <div class="service-card">
+          <div style="width:48px;height:48px;background:rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--navy-deep)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 style="font-size:1.4rem;font-weight:600;color:var(--navy-deep);margin-bottom:12px;">Sex Therapy</h3>
+          <p style="line-height:1.75;color:#1B3456;font-size:0.9rem;margin-bottom:24px;">A confidential, judgment-free space to explore sexual health, intimacy concerns, desire discrepancies, and the psychological dimensions of sexual wellbeing.</p>
+          <ul style="list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:8px;">
+            <li style="font-size:0.85rem;color:var(--navy-mid);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> Individual & couples</li>
+            <li style="font-size:0.85rem;color:var(--navy-mid);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> Strictly confidential</li>
+            <li style="font-size:0.85rem;color:var(--navy-mid);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> Evidence-based approach</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;font-size:0.75rem;padding:12px 20px;">Book a Session</a>
+        </div>
+
+        <!-- Card 4: Couples Therapy -->
+        <div class="service-card">
+          <div style="width:48px;height:48px;background:rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--navy-deep)" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 style="font-size:1.4rem;font-weight:600;color:var(--navy-deep);margin-bottom:12px;">Couples Therapy</h3>
+          <p style="line-height:1.75;color:#1B3456;font-size:0.9rem;margin-bottom:24px;">Rebuild connection, improve communication, and navigate conflict with evidence-based couples therapy. Helping partners grow together through life's challenges.</p>
+          <ul style="list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:8px;">
+            <li style="font-size:0.85rem;color:var(--navy-mid);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> Joint & individual sessions</li>
+            <li style="font-size:0.85rem;color:var(--navy-mid);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> Gottman-informed methods</li>
+            <li style="font-size:0.85rem;color:var(--navy-mid);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);margin-top:2px;">✦</span> All relationship structures</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;font-size:0.75rem;padding:12px 20px;">Book a Session</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH / THESIS -->
+  <section id="research" style="padding:100px 24px;background:var(--cream);">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-up" style="text-align:center;margin-bottom:64px;">
+        <p style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px;">Scholarly Work</p>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:600;color:var(--navy-deep);margin-bottom:16px;line-height:1.2;">Research & Publications</h2>
+        <div class="divider" style="max-width:200px;margin:0 auto 20px;">
+          <div class="divider-line"></div>
+          <div class="divider-diamond"></div>
+          <div class="divider-line"></div>
+        </div>
+        <p style="max-width:560px;margin:0 auto;line-height:1.75;color:#1B3456;font-size:0.97rem;">Peer-reviewed contributions bridging clinical neuroscience, cognitive psychology, and applied mental health.</p>
+      </div>
+
+      <!-- Featured Thesis -->
+      <div class="fade-up" style="background:var(--navy-deep);padding:48px;margin-bottom:40px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(201,168,76,0.08);"></div>
+        <div style="position:absolute;bottom:-40px;left:40%;width:160px;height:160px;border-radius:50%;background:rgba(201,168,76,0.05);"></div>
+        <p style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:16px;position:relative;">Featured Thesis</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:600;color:white;margin-bottom:16px;line-height:1.3;max-width:700px;position:relative;">
+          Sleep Architecture and Psychological Wellbeing: A Longitudinal Study of Sleep Disorders and Their Impact on Mental Health Outcomes
+        </h3>
+        <p style="line-height:1.75;color:rgba(245,237,214,0.75);font-size:0.93rem;max-width:680px;margin-bottom:28px;position:relative;">
+          Doctoral dissertation investigating the bidirectional relationship between sleep architecture — including REM cycles, slow-wave sleep, and circadian rhythm disruption — and mental health outcomes across clinical populations, establishing evidence-based protocols for sleep-informed psychotherapy.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;position:relative;">
+          <span style="padding:6px 14px;border:1px solid rgba(201,168,76,0.35);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);">Sleep Architecture</span>
+          <span style="padding:6px 14px;border:1px solid rgba(201,168,76,0.35);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);">Circadian Rhythms</span>
+          <span style="padding:6px 14px;border:1px solid rgba(201,168,76,0.35);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);">REM Sleep Disorders</span>
+          <span style="padding:6px 14px;border:1px solid rgba(201,168,76,0.35);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);">Clinical Populations</span>
+        </div>
+      </div>
+
+      <!-- Publications list -->
+      <div class="grid md:grid-cols-2 gap-4 fade-up" style="transition-delay:0.1s;">
+        <div class="pub-card">
+          <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Journal of Neuroscience · 2023</p>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--navy-deep);margin-bottom:8px;line-height:1.4;">Default Mode Network Disruption as a Biomarker for Treatment-Resistant Depression</h4>
+          <p style="font-size:0.83rem;color:#6A9BAA;line-height:1.6;">Zarei K., et al. — Impact Factor 8.4 · 112 citations</p>
+        </div>
+        <div class="pub-card">
+          <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Clinical Psychology Review · 2022</p>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--navy-deep);margin-bottom:8px;line-height:1.4;">Integrating Neurobiological Findings into CBT Protocol Design: A Systematic Review</h4>
+          <p style="font-size:0.83rem;color:#6A9BAA;line-height:1.6;">Zarei K., Ahmadi M. — IF 12.1 · 87 citations</p>
+        </div>
+        <div class="pub-card">
+          <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Frontiers in Human Neuroscience · 2021</p>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--navy-deep);margin-bottom:8px;line-height:1.4;">Cortisol Dysregulation and Cognitive Flexibility in Chronic Stress Populations</h4>
+          <p style="font-size:0.83rem;color:#6A9BAA;line-height:1.6;">Zarei K., et al. — IF 5.2 · 64 citations</p>
+        </div>
+        <div class="pub-card">
+          <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Behaviour Research & Therapy · 2020</p>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--navy-deep);margin-bottom:8px;line-height:1.4;">Mindfulness-Based Stress Reduction and Hippocampal Volume: A Meta-Analysis</h4>
+          <p style="font-size:0.83rem;color:#6A9BAA;line-height:1.6;">Zarei K., Hosseini R. — IF 6.8 · 203 citations</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS / CV -->
+  <section id="credentials" style="padding:100px 24px;background:var(--cream-dark);">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20">
+
+      <!-- Education & Timeline -->
+      <div class="fade-up">
+        <p style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px;">Academic Background</p>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:600;color:var(--navy-deep);margin-bottom:32px;line-height:1.2;">Education &<br/>Credentials</h2>
+
+        <div style="display:flex;flex-direction:column;gap:32px;">
+          <div class="timeline-item">
+            <p style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">2015 – 2020</p>
+            <h4 style="font-size:1.1rem;font-weight:600;color:var(--navy-deep);margin-bottom:4px;">Ph.D. Clinical Psychology</h4>
+            <p style="font-size:0.87rem;color:var(--navy-muted);">Bahcesehir University, Istanbul · Dissertation: Sleep Architecture & Psychological Wellbeing</p>
+          </div>
+          <div class="timeline-item">
+            <p style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">2013 – 2015</p>
+            <h4 style="font-size:1.1rem;font-weight:600;color:var(--navy-deep);margin-bottom:4px;">M.Sc. Cognitive Neuroscience</h4>
+            <p style="font-size:0.87rem;color:var(--navy-muted);">Bahcesehir University, Istanbul · Graduated with Distinction</p>
+          </div>
+          <div class="timeline-item">
+            <p style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">2009 – 2013</p>
+            <h4 style="font-size:1.1rem;font-weight:600;color:var(--navy-deep);margin-bottom:4px;">B.Sc. Psychology</h4>
+            <p style="font-size:0.87rem;color:var(--navy-muted);">University of Isfahan · First Class Honours</p>
+          </div>
+          <div class="timeline-item">
+            <p style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Postdoctoral</p>
+            <h4 style="font-size:1.1rem;font-weight:600;color:var(--navy-deep);margin-bottom:4px;">Research Fellowship</h4>
+            <p style="font-size:0.87rem;color:var(--navy-muted);">Max Planck Institute for Human Cognitive & Brain Sciences, Leipzig</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Licenses & Awards -->
+      <div class="fade-up" style="transition-delay:0.15s;">
+        <p style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px;">Recognition</p>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:600;color:var(--navy-deep);margin-bottom:32px;line-height:1.2;">Licenses &<br/>Awards</h2>
+
+        <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:40px;">
+          <div style="display:flex;gap:16px;align-items:flex-start;padding:16px;background:white;border-left:2px solid var(--gold);">
+            <svg width="20" height="20" style="flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <div>
+              <div style="font-size:0.87rem;font-weight:500;color:var(--navy-deep);">Licensed Clinical Psychologist</div>
+              <div style="font-size:0.78rem;color:var(--navy-muted);">Iranian Psychological Association · License #12847</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;padding:16px;background:white;border-left:2px solid var(--gold);">
+            <svg width="20" height="20" style="flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <div>
+              <div style="font-size:0.87rem;font-weight:500;color:var(--navy-deep);">ICF Certified Life Coach (PCC)</div>
+              <div style="font-size:0.78rem;color:var(--navy-muted);">International Coaching Federation · Credential #2023-PCC</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;padding:16px;background:white;border-left:2px solid var(--gold);">
+            <svg width="20" height="20" style="flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <div>
+              <div style="font-size:0.87rem;font-weight:500;color:var(--navy-deep);">EMDR Certified Practitioner</div>
+              <div style="font-size:0.78rem;color:var(--navy-muted);">EMDR Europe Association · Advanced Level</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <p style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--navy-muted);margin-bottom:4px;">Awards & Grants</p>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div style="width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;"></div>
+            <span style="font-size:0.87rem;color:var(--navy-mid);">Iranian National Science Foundation Research Grant — 2022</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div style="width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;"></div>
+            <span style="font-size:0.87rem;color:var(--navy-mid);">Best Doctoral Thesis Award — Iranian Psychological Congress 2021</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div style="width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;"></div>
+            <span style="font-size:0.87rem;color:var(--navy-mid);">Max Planck Society International Fellowship — 2020</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div style="width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;"></div>
+            <span style="font-size:0.87rem;color:var(--navy-mid);">DAAD Research Scholarship — Germany, 2019</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section style="padding:100px 24px;background:var(--cream);">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-up" style="text-align:center;margin-bottom:64px;">
+        <p style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px;">Client Voices</p>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:600;color:var(--navy-deep);line-height:1.2;">Transformations</h2>
+        <div class="divider" style="max-width:200px;margin:16px auto 0;">
+          <div class="divider-line"></div>
+          <div class="divider-diamond"></div>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 fade-up" style="transition-delay:0.1s;">
+        <div class="testimonial-card">
+          <p style="line-height:1.8;color:#2A4A6A;font-size:0.93rem;margin-bottom:24px;position:relative;">Working with Dr. Zarei changed the way I understand my own mind. Her approach is both deeply human and grounded in science — exactly what I needed after years of unsuccessful therapy.</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--navy-deep);">S</div>
+            <div>
+              <div style="font-size:0.87rem;font-weight:500;color:var(--navy-deep);">Sara M.</div>
+              <div style="font-size:0.75rem;color:var(--navy-muted);">Individual Counseling Client</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p style="line-height:1.8;color:#2A4A6A;font-size:0.93rem;margin-bottom:24px;position:relative;">The life coaching program gave me a framework I'll use for the rest of my career. Dr. Zarei doesn't just motivate you — she rewires how you think about obstacles.</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--navy-deep);">K</div>
+            <div>
+              <div style="font-size:0.87rem;font-weight:500;color:var(--navy-deep);">Kaveh T.</div>
+              <div style="font-size:0.75rem;color:var(--navy-muted);">Life Coaching Program</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p style="line-height:1.8;color:#2A4A6A;font-size:0.93rem;margin-bottom:24px;position:relative;">I attended Dr. Zarei's corporate resilience workshop with my team. The impact was immediate — we now have a shared language for stress, and our culture has genuinely shifted.</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--navy-deep);">N</div>
+            <div>
+              <div style="font-size:0.87rem;font-weight:500;color:var(--navy-deep);">Negar R.</div>
+              <div style="font-size:0.75rem;color:var(--navy-muted);">Corporate Workshop Attendee</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding:100px 24px;background:var(--cream-dark);">
+    <div class="max-w-5xl mx-auto">
+      <div class="fade-up" style="text-align:center;margin-bottom:64px;">
+        <p style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px;">Get in Touch</p>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:600;color:var(--navy-deep);margin-bottom:16px;line-height:1.2;">Begin Your Journey</h2>
+        <div class="divider" style="max-width:200px;margin:0 auto 20px;">
+          <div class="divider-line"></div>
+          <div class="divider-diamond"></div>
+          <div class="divider-line"></div>
+        </div>
+        <p style="max-width:480px;margin:0 auto;line-height:1.75;color:#1B3456;font-size:0.97rem;">A 20-minute discovery call is complimentary. Let's explore whether we're the right fit.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 items-start fade-up" style="transition-delay:0.1s;">
+        <!-- Form -->
+        <form style="display:flex;flex-direction:column;gap:16px;" onsubmit="handleSubmit(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div>
+              <label style="display:block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy-muted);margin-bottom:6px;">First Name</label>
+              <input type="text" placeholder="Kimia" required style="width:100%;padding:12px 14px;border:1px solid rgba(27,52,86,0.2);background:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text-dark);outline:none;transition:border-color 0.2s ease;"
+                onfocus="this.style.borderColor='var(--gold)'"
+                onblur="this.style.borderColor='rgba(27,52,86,0.2)'" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy-muted);margin-bottom:6px;">Last Name</label>
+              <input type="text" placeholder="Zarei" required style="width:100%;padding:12px 14px;border:1px solid rgba(27,52,86,0.2);background:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text-dark);outline:none;transition:border-color 0.2s ease;"
+                onfocus="this.style.borderColor='var(--gold)'"
+                onblur="this.style.borderColor='rgba(27,52,86,0.2)'" />
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy-muted);margin-bottom:6px;">Email Address</label>
+            <input type="email" placeholder="hello@example.com" required style="width:100%;padding:12px 14px;border:1px solid rgba(27,52,86,0.2);background:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text-dark);outline:none;transition:border-color 0.2s ease;"
+              onfocus="this.style.borderColor='var(--gold)'"
+              onblur="this.style.borderColor='rgba(27,52,86,0.2)'" />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy-muted);margin-bottom:6px;">I Am Interested In</label>
+            <select required style="width:100%;padding:12px 14px;border:1px solid rgba(27,52,86,0.2);background:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text-dark);outline:none;appearance:none;transition:border-color 0.2s ease;cursor:pointer;"
+              onfocus="this.style.borderColor='var(--gold)'"
+              onblur="this.style.borderColor='rgba(27,52,86,0.2)'">
+              <option value="">Select a service…</option>
+              <option>Individual Counseling</option>
+              <option>Life Coaching Program</option>
+              <option>Sex Therapy</option>
+              <option>Couples Therapy</option>
+              <option>Research Collaboration</option>
+              <option>Discovery Call</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy-muted);margin-bottom:6px;">Message</label>
+            <textarea placeholder="Tell me a little about what brings you here…" rows="4" style="width:100%;padding:12px 14px;border:1px solid rgba(27,52,86,0.2);background:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text-dark);outline:none;resize:vertical;transition:border-color 0.2s ease;"
+              onfocus="this.style.borderColor='var(--gold)'"
+              onblur="this.style.borderColor='rgba(27,52,86,0.2)'"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="justify-content:center;width:100%;">Send Message</button>
+        </form>
+
+        <!-- Contact info -->
+        <div style="display:flex;flex-direction:column;gap:32px;">
+          <div>
+            <h3 style="font-size:1.5rem;font-weight:600;color:var(--navy-deep);margin-bottom:20px;">Contact Details</h3>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="display:flex;gap:14px;align-items:flex-start;">
+                <div style="width:36px;height:36px;background:rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--navy-deep)" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy-muted);margin-bottom:2px;">Email</div>
+                  <a href="mailto:dr.zarei@kimia-zarei.com" style="font-size:0.9rem;color:var(--navy-deep);text-decoration:none;">dr.zarei@kimia-zarei.com</a>
+                </div>
+              </div>
+              <div style="display:flex;gap:14px;align-items:flex-start;">
+                <div style="width:36px;height:36px;background:rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--navy-deep)" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 17z"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy-muted);margin-bottom:2px;">Phone</div>
+                  <span style="font-size:0.9rem;color:var(--navy-deep);">+98 (21) 000-0000</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:14px;align-items:flex-start;">
+                <div style="width:36px;height:36px;background:rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--navy-deep)" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy-muted);margin-bottom:2px;">Office</div>
+                  <span style="font-size:0.9rem;color:var(--navy-deep);">Tehran, Iran · Online sessions worldwide</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Office hours -->
+          <div style="background:white;border:1px solid rgba(201,168,76,0.2);padding:24px;">
+            <h4 style="font-size:1rem;font-weight:600;color:var(--navy-deep);margin-bottom:16px;">Session Availability</h4>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                <span style="color:var(--navy-muted);">Saturday – Wednesday</span>
+                <span style="color:var(--navy-deep);font-weight:500;">9:00 AM – 7:00 PM</span>
+              </div>
+              <div style="height:1px;background:rgba(201,168,76,0.15);"></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                <span style="color:var(--navy-muted);">Thursday</span>
+                <span style="color:var(--navy-deep);font-weight:500;">9:00 AM – 2:00 PM</span>
+              </div>
+              <div style="height:1px;background:rgba(201,168,76,0.15);"></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                <span style="color:var(--navy-muted);">Friday</span>
+                <span style="color:var(--navy-muted);">Closed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-bg" style="padding:60px 24px 32px;">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-3 gap-12 mb-12">
+        <div>
+          <img src="Gemini_Generated_Image_qvb68dqvb68dqvb6.png" alt="Dr. Kimia Zarei" style="height:72px;width:auto;margin-bottom:16px;" />
+          <p style="font-size:0.87rem;line-height:1.75;color:rgba(245,237,214,0.6);">Clinical Psychologist, Neuroscience Researcher & Certified Life Coach. Bridging the science of the mind with the art of healing.</p>
+        </div>
+        <div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--gold-light);margin-bottom:16px;">Quick Links</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="#about" style="font-size:0.85rem;color:rgba(245,237,214,0.65);text-decoration:none;transition:color 0.2s ease;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='rgba(245,237,214,0.65)'">About Dr. Zarei</a>
+            <a href="#services" style="font-size:0.85rem;color:rgba(245,237,214,0.65);text-decoration:none;transition:color 0.2s ease;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='rgba(245,237,214,0.65)'">Services</a>
+            <a href="#research" style="font-size:0.85rem;color:rgba(245,237,214,0.65);text-decoration:none;transition:color 0.2s ease;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='rgba(245,237,214,0.65)'">Research</a>
+            <a href="#credentials" style="font-size:0.85rem;color:rgba(245,237,214,0.65);text-decoration:none;transition:color 0.2s ease;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='rgba(245,237,214,0.65)'">CV & Credentials</a>
+            <a href="#contact" style="font-size:0.85rem;color:rgba(245,237,214,0.65);text-decoration:none;transition:color 0.2s ease;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='rgba(245,237,214,0.65)'">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--gold-light);margin-bottom:16px;">Professional Profiles</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="#" style="font-size:0.85rem;color:rgba(245,237,214,0.65);text-decoration:none;transition:color 0.2s ease;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='rgba(245,237,214,0.65)'">ResearchGate Profile</a>
+            <a href="#" style="font-size:0.85rem;color:rgba(245,237,214,0.65);text-decoration:none;transition:color 0.2s ease;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='rgba(245,237,214,0.65)'">Google Scholar</a>
+            <a href="#" style="font-size:0.85rem;color:rgba(245,237,214,0.65);text-decoration:none;transition:color 0.2s ease;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='rgba(245,237,214,0.65)'">LinkedIn</a>
+            <a href="#" style="font-size:0.85rem;color:rgba(245,237,214,0.65);text-decoration:none;transition:color 0.2s ease;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='rgba(245,237,214,0.65)'">ORCID</a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(201,168,76,0.15);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <p style="font-size:0.75rem;color:rgba(245,237,214,0.4);">© 2024 Dr. Kimia Zarei. All rights reserved.</p>
+        <p style="font-size:0.75rem;color:rgba(245,237,214,0.4);">Clinical Psychologist · Neuroscience Researcher · Life Coach</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Scroll fade-in
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Message Sent ✦';
+      btn.style.background = 'var(--navy-mid)';
+      setTimeout(() => {
+        btn.textContent = 'Send Message';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
